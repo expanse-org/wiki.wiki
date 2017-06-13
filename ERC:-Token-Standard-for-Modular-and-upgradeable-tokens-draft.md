@@ -31,10 +31,13 @@ the root address is an account with special privileges, most importantly setting
 
 #### Mappings
 `mapping(address=>uint) public balances`
+
 Stores a user's balances.
 
 `mapping(address=>bool) public modules`
+
 Stores modules.
+
 *Note:* We could create a module struct to handle more data than just bool, but for simplicity module accounts are either active or they arnt.
 
 #### Methods
