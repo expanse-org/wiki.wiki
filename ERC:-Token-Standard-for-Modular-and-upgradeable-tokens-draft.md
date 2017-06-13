@@ -24,28 +24,71 @@ Protecting consumers from potential exploits.
 ## Specification
 
 ## Balances.sol
-#### Global Vars
+### Global Vars
+#### root
 `address public root`
 
 the root address is an account with special privileges, most importantly setting whether a module can or cannot manipulate the balance mappings.
+#### totalSupply
+stores the total supply
 
-#### Mappings
+### Mappings
+#### Balances
 `mapping(address=>uint) public balances`
 
 Stores a user's balances.
 
+#### Modules
 `mapping(address=>bool) public modules`
 
 Stores modules.
 
 *Note:* We could create a module struct to store more data than just bool, but for simplicity module accounts are either active or they aren't.
 
+#### Allowed
 `mapping(address=>mapping(address=>uint)) public allowed`
 
 Gives other users allowances over people's balances.
 
-#### Methods
-#### Events
+### Methods
+
+#### getBalances
+`function getBalance(address _acct) returns(uint balance)`
+
+#### incBalance
+`function incBalance(address _acct, uint _val) onlyModule returns(bool success)`
+
+#### decBalance
+`function decBalance(address _acct, uint _val) onlyModule returns(bool success)`
+
+#### getAllowance
+`function getAllowance(address _owner, address _spender) returns(uint remaining)`
+
+#### setApprove
+` function setApprove(address _sender, address _spender, uint256 _value) onlyModule returns(bool success)`
+
+#### decApprove
+`function decApprove(address _from, address _spender, uint _value) onlyModule returns(bool success)`
+
+#### getModule
+`function getModule(address _acct) returns (bool success)`
+
+#### setModule
+`function setModule(address _acct, bool _set) onlyRoot returns(bool success)`
+
+#### getTotalSupply
+`function getTotalSupply() returns(uint)`
+
+#### incTotalSupply
+`function incTotalSupply(uint _val) onlyModule returns(bool success)`
+
+#### decTotalSupply
+`function decTotalSupply(uint _val) onlyModule returns(bool success)`
+
+#### transferRoot
+`function transferRoot(address _new) onlyRoot returns(bool success)`
+
+### Events
 
 ## Test Cases
 Test cases for an implementation are mandatory for EIPs that are affecting consensus changes. Other EIPs can choose to include links to test cases if applicable.
