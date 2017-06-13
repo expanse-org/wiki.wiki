@@ -90,6 +90,12 @@ Gives other users allowances over people's balances.
 
 ### Events
 
+#### BalanceAdj
+`event BalanceAdj(address indexed Module, address indexed Account, uint Amount, string Polarity);`
+
+#### ModuleSet
+`event ModuleSet(address indexed Module, bool indexed Set);`
+
 ## Test Cases
 Test cases for an implementation are mandatory for EIPs that are affecting consensus changes. Other EIPs can choose to include links to test cases if applicable.
 
