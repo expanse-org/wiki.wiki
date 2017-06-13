@@ -53,51 +53,76 @@ Gives other users allowances over people's balances.
 ### Methods
 
 #### getBalances
+Returns an account's token balance.
+
 `function getBalance(address _acct) returns(uint balance)`
 
 #### incBalance
+Increases an account's token balance.
+
 `function incBalance(address _acct, uint _val) onlyModule returns(bool success)`
 
 #### decBalance
+Decreases an account's token balance.
+
 `function decBalance(address _acct, uint _val) onlyModule returns(bool success)`
 
 #### getAllowance
+Returns an accounts allowed balance to be spent on behalf of `owner`.
+
 `function getAllowance(address _owner, address _spender) returns(uint remaining)`
 
 #### setApprove
+Allows `_spender` to spend from `_sender's account. When the function is called it over writes the current allowance with `_value`.
+
 ` function setApprove(address _sender, address _spender, uint256 _value) onlyModule returns(bool success)`
 
 #### decApprove
+Decreases an accounts allowance amount by `_value`.
+
 `function decApprove(address _from, address _spender, uint _value) onlyModule returns(bool success)`
 
 #### getModule
+Returns if module `_acct` is active or not.
+
 `function getModule(address _acct) returns (bool success)`
 
 #### setModule
+Sets module `_acct` to true or false.
+
 `function setModule(address _acct, bool _set) onlyRoot returns(bool success)`
 
 #### getTotalSupply
+Returns the total supply.
+
 `function getTotalSupply() returns(uint)`
 
 #### incTotalSupply
+Increases the total supply.
+
 `function incTotalSupply(uint _val) onlyModule returns(bool success)`
 
 #### decTotalSupply
+Decreases the total supply.
+
 `function decTotalSupply(uint _val) onlyModule returns(bool success)`
 
 #### transferRoot
+Transfers to a new account.
+
 `function transferRoot(address _new) onlyRoot returns(bool success)`
 
 ### Events
 
 #### BalanceAdj
+Triggered when balances are adjusted.
+
 `event BalanceAdj(address indexed Module, address indexed Account, uint Amount, string Polarity);`
 
 #### ModuleSet
-`event ModuleSet(address indexed Module, bool indexed Set);`
+Triggered when modules are updated.
 
-## Test Cases
-Test cases for an implementation are mandatory for EIPs that are affecting consensus changes. Other EIPs can choose to include links to test cases if applicable.
+`event ModuleSet(address indexed Module, bool indexed Set);`
 
 ## Implementation
 The implementations must be completed before any EIP is given status "Final", but it need not be completed before the EIP is accepted. While there is merit to the approach of reaching consensus on the specification and rationale before writing code, the principle of "rough consensus and running code" is still useful when it comes to resolving many discussions of API details.
