@@ -40,6 +40,10 @@ Stores modules.
 
 *Note:* We could create a module struct to handle more data than just bool, but for simplicity module accounts are either active or they arnt.
 
+`mapping(address=>mapping(address=>uint)) public allowed`
+
+Gives other users allowances over people's balances.
+
 #### Methods
 #### Events
 
