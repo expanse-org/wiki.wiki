@@ -38,7 +38,7 @@ Stores a user's balances.
 
 Stores modules.
 
-*Note:* We could create a module struct to handle more data than just bool, but for simplicity module accounts are either active or they arnt.
+*Note:* We could create a module struct to store more data than just bool, but for simplicity module accounts are either active or they aren't.
 
 `mapping(address=>mapping(address=>uint)) public allowed`
 
