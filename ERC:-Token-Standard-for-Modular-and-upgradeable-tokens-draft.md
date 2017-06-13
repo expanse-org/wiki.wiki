@@ -24,31 +24,6 @@ Protecting consumers from potential exploits.
 ## Specification
 
 ## Balances.sol
-### Global Vars
-#### root
-`address public root`
-
-the root address is an account with special privileges, most importantly setting whether a module can or cannot manipulate the balance mappings.
-#### totalSupply
-stores the total supply
-
-### Mappings
-#### Balances
-`mapping(address=>uint) public balances`
-
-Stores a user's balances.
-
-#### Modules
-`mapping(address=>bool) public modules`
-
-Stores modules.
-
-*Note:* We could create a module struct to store more data than just bool, but for simplicity module accounts are either active or they aren't.
-
-#### Allowed
-`mapping(address=>mapping(address=>uint)) public allowed`
-
-Gives other users allowances over people's balances.
 
 ### Methods
 
